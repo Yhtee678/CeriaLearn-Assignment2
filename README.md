@@ -69,8 +69,7 @@ CeriaLearn-Assignment2/
 
 - Node.js 24.x
 - npm
-- Microsoft Edge or a compatible Chromium browser
-- Runtime media assets
+- Microsoft Edge
 
 ### Installation
 
@@ -80,7 +79,7 @@ Install project dependencies:
 npm ci
 ```
 
-Place the supplied runtime assets in `public/assets/`.
+All required runtime assets are included in the repository.
 
 Configure the teacher PIN on Windows:
 
@@ -143,7 +142,7 @@ Universiti Sains Malaysia
 
 Group 28
 
-## Asset Credits
+## Asset Credits — Voice Audio by elevenlabs.io
 
 Voice audio generated using [ElevenLabs](https://elevenlabs.io/).
 

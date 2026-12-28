@@ -26,9 +26,6 @@ Voice audio generated using [ElevenLabs](https://elevenlabs.io/).
 | Selection Confirmation | tsa05 | [Freesound #634359](https://freesound.org/s/634359/) |
 | Background Music | OatCog | Coffee House Bump |
 
-The above third-party audio assets have reported CC0 licensing.
-Original source records and redistribution permissions require
-final verification before public distribution.
 
 Correct and retry sound effects and the celebration jingle
 were generated for the project.
