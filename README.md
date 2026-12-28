@@ -1,27 +1,151 @@
 # CeriaLearn
 
-CeriaLearn guides learners through colour, number and picture recognition activities. It saves progress during offline sessions and gives teachers reports on learner performance.
+A Digital Learning Platform for Children with Special Needs
 
-This repository is a clean, collaborative migration of the existing product for a five-member university assignment. Phase 0 provides the project configuration and dependency lockfile. **The application cannot run until the team migrates the modules and provisions the authorised runtime assets.**
+CeriaLearn is an interactive web-based learning platform designed to support children with special needs in PPDK learning environments. It provides guided learning activities, immediate feedback, a reward system and progress monitoring for teachers.
 
-## Foundation setup
+## Features
 
-Install Node.js 24.x and run the following from the repository root.
+### Learning Management
+- Colour Recognition, Number Recognition and Picture Matching
+- 45 predefined questions across three learning activities
+- Guided learning cards and interactive practice
+- Immediate visual feedback, voice guidance and supportive hints
 
-```sh
+### Reward Management
+- Coin rewards upon activity completion
+- First-attempt scoring
+- Personal cumulative coin totals
+
+### Progress Management
+- Local progress storage using IndexedDB
+- Offline learning during loaded sessions
+- Automatic progress synchronization
+- Duplicate transaction prevention
+
+### Teacher Portal Management
+- PIN-based authentication
+- Student profile management
+- Student archiving and restoration
+- Individual learning history and performance reports
+
+### Accessibility and Personalisation
+- Responsive layouts for desktop, tablet and mobile browsers
+- Touch-friendly controls
+- Adjustable background music, voice and sound effects
+- Visual feedback independent of audio playback
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Node.js, Express |
+| Database | SQLite |
+| Local Storage | IndexedDB |
+| Testing | Vitest, Playwright |
+| Continuous Integration | GitHub Actions |
+
+## Project Structure
+
+```text
+CeriaLearn-Assignment2/
+├── .github/workflows/   # Continuous integration
+├── client/              # Frontend application
+├── server/              # Backend API and database
+├── shared/              # Shared contracts and question bank
+├── public/assets/       # Runtime media assets
+├── scripts/             # Setup and development scripts
+├── tests/               # End-to-end tests
+├── docs/                # System documentation
+├── .env.example
+├── package.json
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 24.x
+- npm
+- Microsoft Edge or a compatible Chromium browser
+- Runtime media assets
+
+### Installation
+
+Install project dependencies:
+
+```bash
 npm ci
 ```
 
-This installs the locked dependencies. Keep credentials, local databases and runtime media out of Git. Media redistribution permission is still pending.
+Place the supplied runtime assets in `public/assets/`.
 
-## Proposed module responsibilities
+Configure the teacher PIN on Windows:
 
-1. **Learner interface** — navigation, learner selection, shared controls, audio and media playback.
-2. **Learning activities** — colour, number and picture exercises, question bank and session logic.
-3. **Progress and rewards** — offline storage, progress synchronisation and coins.
-4. **Teacher portal** — sign-in screens, student roster and progress reports.
-5. **Backend and data** — Express APIs, teacher authentication, SQLite storage and shared data contracts.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\configure-teacher.ps1
+```
 
-## Credit
+Enter a six-digit PIN when prompted.
 
-The original product and the eight Foundation configuration files come from [Yhtee678/CeriaLearn](https://github.com/Yhtee678/CeriaLearn), pinned to [`main` at `e80b4efd2cc0bc6ac1c5ad2095ff07921a0494ba`](https://github.com/Yhtee678/CeriaLearn/tree/e80b4efd2cc0bc6ac1c5ad2095ff07921a0494ba).
+Verify the application setup:
+
+```bash
+npm run setup
+```
+
+### Running the Application
+
+```bash
+npm run dev
+```
+
+Open http://localhost:5173 in your browser.
+
+The development server starts both the frontend and backend services.
+
+## Testing
+
+```bash
+npm run typecheck
+npm run lint
+npm run build
+npm test
+npm run test:e2e
+```
+
+The test suite covers learning activities, progress synchronization, reward consistency, teacher authorization, audio playback, responsive layouts and visual feedback performance.
+
+End-to-end tests run sequentially to maintain consistent performance measurements and avoid interference between tests using the shared test database.
+
+## Quality Attributes
+
+| Quality Attribute | Implementation |
+|---|---|
+| Usability and Accessibility | Clear navigation, touch-friendly controls and multimodal feedback |
+| Modularity and Extensibility | Activity abstraction, modular components and shared contracts |
+| Performance | Client-side answer evaluation and prepared learning assets |
+| Offline Resilience | Local persistence, automatic synchronization and idempotent submissions |
+| Security | PIN authentication, session management and protected teacher operations |
+
+## Project Scope
+
+CeriaLearn is an academic prototype using fictional student profiles. Offline support applies to loaded learning sessions. Teacher management and reporting require backend connectivity.
+
+## Academic Project
+
+CKS221 — Software Architecture and Design
+
+School of Computer Sciences  
+Universiti Sains Malaysia
+
+Group 28
+
+## Asset Credits
+
+Voice audio generated using [ElevenLabs](https://elevenlabs.io/).
+
+See [Asset Credits and Licensing](docs/ASSET-LICENSING.md)
+for asset sources and licensing information.
