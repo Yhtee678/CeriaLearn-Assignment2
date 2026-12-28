@@ -10,7 +10,7 @@ const app = createApp(db, teacher)
 const media = process.env.CERIA_MEDIA_PATH ?? 'public/assets'
 app.use('/media', express.static(media, { index: false, fallthrough: false, maxAge: '1d' }))
 app.use(express.static('dist'))
-const server = app.listen(port, '127.0.0.1', () => {
+const server = app.listen(port, process.env.HOST ?? '127.0.0.1', () => {
   console.log('CeriaLearn API listening on port ' + port)
 })
 
