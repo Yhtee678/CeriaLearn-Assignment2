@@ -22,7 +22,7 @@ function Illustration({ visual }: { visual: Visual }) {
 function GuidedConcept({ card, count, muted, replay, countBlock, reset }: {
   card: Card; count: number; muted: boolean; replay: () => void; countBlock: (index: number) => void; reset: () => void
 }) {
-  const speaker = <Speaker label="Listen to this word" muted={muted} play={replay} />
+  const speaker = card.audio && <Speaker label="Listen to this word" muted={muted} play={replay} />
   if (card.visual.kind === 'quantity') {
     const total = card.visual.count!
     const complete = count === total
@@ -103,7 +103,7 @@ function PracticePanel({ session, question, voiceMuted }: {
                 <div className="progress" aria-hidden="true">{session.questions.map((item, i) => <span key={item.id} className={i <= session.currentQuestionIndex ? 'filled' : ''} />)}</div>
               </div>
               <div className="spoken"><h1 className="prompt">{question.prompt}</h1>
-                <Speaker label="Listen to this question" muted={voiceMuted} play={() => audio.replay(question.instructionAudio)} />
+                {question.instructionAudio && <Speaker label="Listen to this question" muted={voiceMuted} play={() => audio.replay(question.instructionAudio)} />}
               </div>
               {question.stimulus.kind !== 'text' && <div className="stimulus"><Illustration visual={question.stimulus} /></div>}
               <div className="options">{question.options.map(option => {

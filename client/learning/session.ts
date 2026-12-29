@@ -68,7 +68,7 @@ export class LearningManager {
         ...questions.map(question => question.instructionAudio), ...cards.map(card => card.audio),
         'audio/sfx/button-click.mp3', 'audio/sfx/correct.mp3', 'audio/sfx/retry.mp3',
         'audio/feedback/correct.mp3', 'audio/feedback/retry.mp3',
-      ]).catch(() => {})
+      ].filter(Boolean)).catch(() => {})
       await this.dependencies.loadAssets(assets)
       this.publish({
         student: Object.freeze({ ...student }), activity, questions, cards, attemptId: crypto.randomUUID(),

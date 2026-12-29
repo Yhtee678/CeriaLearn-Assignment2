@@ -5,7 +5,9 @@ import { LearningManager } from './session'
 import { calculatePoints } from '../reward'
 
 it('adapts the approved bank into balanced sessions with stable answers', () => {
-  const activities = defaultActivities(() => 0.5).list()
+  const registry = defaultActivities(() => 0.5).list()
+  expect(registry.map(activity => activity.activityId)).toEqual(['colour', 'number', 'picture', 'shape'])
+  const activities = registry.slice(0, 3)
   expect(activities.map(activity => activity.activityId)).toEqual(['colour', 'number', 'picture'])
   expect(activities.flatMap(activity => activity.questionBank)).toHaveLength(45)
   for (const activity of activities) {

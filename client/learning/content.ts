@@ -160,6 +160,39 @@ class PictureMatching extends BankActivity {
   constructor(random: () => number) { super('picture', 'Picture Matching', 'PM', random) }
 }
 
+class ShapeRecognition extends Activity {
+  readonly activityId = 'shape'
+  readonly title = 'Shape Recognition'
+  readonly cover = 'covers/shape.svg'
+  private readonly labels = ['Circle', 'Square', 'Triangle', 'Rectangle', 'Oval']
+  private shape(index: number): Visual {
+    const value = this.labels[index]
+    return { kind: 'image', value, asset: 'shapes/' + value.toLowerCase() + '.svg' }
+  }
+  readonly questionBank: readonly Question[] = this.labels.map((label, index) => ({
+    id: 'shape-' + index,
+    type: 'shape-name',
+    prompt: 'Find the ' + label.toLowerCase(),
+    stimulus: { kind: 'text', value: label, text: label },
+    options: [0, 1, 2].map(offset => {
+      const option = (index + (offset - index % 3 + 3) % 3) % this.labels.length
+      return { ...this.shape(option), optionId: 'shape-option-' + option }
+    }),
+    correctOptionId: 'shape-option-' + index,
+    hint: { visual: this.shape(index), label, audio: '' },
+    instructionAudio: '',
+    conceptIds: ['shape:' + index],
+  }))
+
+  getQuestions() { return this.questionBank }
+
+  override getLearningCards(): readonly Card[] {
+    return this.labels.map((label, index) => ({
+      conceptId: 'shape:' + index, label, audio: '', visual: this.shape(index),
+    }))
+  }
+}
+
 export class ActivityRegistry {
   constructor(private readonly activities: readonly Activity[]) {}
 
@@ -173,5 +206,6 @@ export function defaultActivities(random = Math.random) {
     new ColourRecognition(random),
     new NumberRecognition(random),
     new PictureMatching(random),
+    new ShapeRecognition(),
   ])
 }

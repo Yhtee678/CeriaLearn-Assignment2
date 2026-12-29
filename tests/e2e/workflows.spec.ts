@@ -312,7 +312,7 @@ test('background lock timeout leaves pending progress intact and the worker reco
 
 test('teacher reports preserve historical results for an unregistered activity', async ({ page }) => {
   const response = await page.request.post('/api/progress', { data: {
-    attemptId: crypto.randomUUID(), studentId: 'ST003', activityId: 'shape',
+    attemptId: crypto.randomUUID(), studentId: 'ST003', activityId: 'legacy',
     score: 5, maxScore: 5, pointsEarned: 20, completionTime: new Date().toISOString(),
   } })
   expect(response.status()).toBe(201)
@@ -321,5 +321,5 @@ test('teacher reports preserve historical results for an unregistered activity',
   await page.getByLabel('Teacher PIN').fill('183726')
   await page.getByRole('button', { name: 'Unlock' }).click()
   await page.getByRole('combobox', { name: 'Student', exact: true }).selectOption('ST003')
-  await expect(page.getByRole('cell', { name: 'shape', exact: true })).toBeVisible()
+  await expect(page.getByRole('cell', { name: 'legacy', exact: true })).toBeVisible()
 })
