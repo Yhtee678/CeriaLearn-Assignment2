@@ -129,6 +129,14 @@ End-to-end tests run sequentially to maintain consistent performance measurement
 | Offline Resilience | Local persistence, automatic synchronization and idempotent submissions |
 | Security | PIN authentication, session management and protected teacher operations |
 
+## Extensibility Experiment
+
+The [official deployment](https://cerialearn-assignment2.onrender.com/) offers three activities (Colour Recognition, Number Recognition and Picture Matching).
+
+The separate [four-activity prototype](https://github.com/Yhtee678/CeriaLearn-Assignment2/tree/experiment/shape) adds Shape Recognition to test whether a new activity can use the existing learning workflow without changing the backend. It extends `Activity` and uses the activity registry, answer evaluation, feedback, rewards, progress synchronization and teacher reports.
+
+See the [experiment guide](https://github.com/Yhtee678/CeriaLearn-Assignment2/blob/experiment/shape/docs/SHAPE-EXPERIMENT.md) for setup instructions and test results.
+
 ## Project Scope
 
 CeriaLearn is an academic prototype using fictional student profiles. Offline support applies to loaded learning sessions. Teacher management and reporting require backend connectivity.
